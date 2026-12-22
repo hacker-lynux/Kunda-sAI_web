@@ -1,29 +1,39 @@
 
 exports.handler = async (event) => {
+  const headers = {
+    "Content-Type": "application/json"
+  };
+
+  const respond = (statusCode, data) => ({
+    statusCode,
+    headers,
+    body: JSON.stringify(data)
+  });
+
   if (event.httpMethod !== "POST") {
-    return {
-      statusCode: 405,
-      body: JSON.stringify({ error: "Method not allowed" })
-    };
-  }
-
-  const key = process.env.GROQ_API_KEY;
-
-  if (!key) {
-    return {
-      statusCode: 500,
-      body: JSON.stringify({ error: "AI key not configured" })
-    };
+    return respond(405, {
+      error: "Method not allowed"
+    });
   }
 
   try {
-    const { messages } = JSON.parse(event.body || "{}");
+    const key = process.env.GROQ_API_KEY?.trim();
+
+    if (!key) {
+      console.error("GROQ_API_KEY is missing from function environment");
+
+      return respond(500, {
+        error: "AI key not configured. Check Netlify Functions environment variables."
+      });
+    }
+
+    const body = JSON.parse(event.body || "{}");
+    const messages = body.messages;
 
     if (!Array.isArray(messages) || messages.length === 0) {
-      return {
-        statusCode: 400,
-        body: JSON.stringify({ error: "Messages are required" })
-      };
+      return respond(400, {
+        error: "Messages are required"
+      });
     }
 
     const response = await fetch(
@@ -44,24 +54,30 @@ exports.handler = async (event) => {
     const data = await response.json();
 
     if (!response.ok) {
-      return {
-        statusCode: 502,
-        body: JSON.stringify({ error: "AI request failed" })
-      };
+      console.error("Groq API error:", response.status, data);
+
+      return respond(502, {
+        error: "Groq API request failed",
+        details: data.error?.message || "Check your Groq API configuration."
+      });
     }
 
-    return {
-      statusCode: 200,
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        reply: data.choices[0].message.content
-      })
-    };
+    const reply = data.choices?.[0]?.message?.content;
+
+    if (!reply) {
+      return respond(502, {
+        error: "The AI returned an empty response."
+      });
+    }
+
+    return respond(200, { reply });
 
   } catch (error) {
-    return {
-      statusCode: 500,
-      body: JSON.stringify({ error: "Server error" })
-    };
+    console.error("Chat function error:", error);
+
+    return respond(500, {
+      error: "Server error",
+      details: error.message
+    });
   }
 };
