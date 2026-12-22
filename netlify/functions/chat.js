@@ -1,4 +1,7 @@
 
+
+
+    
 exports.handler = async (event) => {
   const headers = {
     "Content-Type": "application/json"
@@ -17,13 +20,13 @@ exports.handler = async (event) => {
   }
 
   try {
-    const key = process.env.GROQ_API_KEY?.trim();
+    const key = process.env.CEREBRAS_API_KEY?.trim();
 
     if (!key) {
-      console.error("GROQ_API_KEY is missing from function environment");
+      console.error("CEREBRAS_API_KEY is missing");
 
       return respond(500, {
-        error: "AI key not configured. Check Netlify Functions environment variables."
+        error: "AI key not configured. Check Netlify environment variables."
       });
     }
 
@@ -37,7 +40,7 @@ exports.handler = async (event) => {
     }
 
     const response = await fetch(
-      "https://api.groq.com/openai/v1/chat/completions",
+      "https://api.cerebras.ai/v1/chat/completions",
       {
         method: "POST",
         headers: {
@@ -45,8 +48,10 @@ exports.handler = async (event) => {
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
-          model: "openai/gpt-oss-20b",
-          messages: messages.slice(-21)
+          model: "qwen-3.8-27b",
+          messages: messages.slice(-21),
+          temperature: 0.7,
+          max_completion_tokens: 2048
         })
       }
     );
@@ -54,11 +59,15 @@ exports.handler = async (event) => {
     const data = await response.json();
 
     if (!response.ok) {
-      console.error("Groq API error:", response.status, data);
+      console.error(
+        "Cerebras API error:",
+        response.status,
+        data
+      );
 
       return respond(502, {
-        error: "Groq API request failed",
-        details: data.error?.message || "Check your Groq API configuration."
+        error: "Cerebras API request failed",
+        details: data.error?.message || "Check your Cerebras API configuration."
       });
     }
 
@@ -70,7 +79,9 @@ exports.handler = async (event) => {
       });
     }
 
-    return respond(200, { reply });
+    return respond(200, {
+      reply
+    });
 
   } catch (error) {
     console.error("Chat function error:", error);
