@@ -1,7 +1,4 @@
 
-
-
-    
 exports.handler = async (event) => {
   const headers = {
     "Content-Type": "application/json"
@@ -20,75 +17,103 @@ exports.handler = async (event) => {
   }
 
   try {
-    const key = process.env.CEREBRAS_API_KEY?.trim();
-
-    if (!key) {
-      console.error("CEREBRAS_API_KEY is missing");
-
-      return respond(500, {
-        error: "AI key not configured. Check Netlify environment variables."
-      });
-    }
-
     const body = JSON.parse(event.body || "{}");
     const messages = body.messages;
 
     if (!Array.isArray(messages) || messages.length === 0) {
       return respond(400, {
-        error: "Messages are required"
+        error: "Please send a question."
       });
     }
 
-    const response = await fetch(
-      "https://api.cerebras.ai/v1/chat/completions",
+    const lastMessage = messages[messages.length - 1];
+    const question = String(lastMessage?.content || "")
+      .trim()
+      .toLowerCase();
+
+    if (!question) {
+      return respond(400, {
+        error: "Your question is empty."
+      });
+    }
+
+    const lessons = [
       {
-        method: "POST",
-        headers: {
-          "Authorization": `Bearer ${key}`,
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          model: "qwen-3.8-27b",
-          messages: messages.slice(-21),
-          temperature: 0.7,
-          max_completion_tokens: 2048
-        })
+        keywords: ["photosynthesis", "plants make food"],
+        reply:
+          "Photosynthesis is the process by which green plants make their food. They use sunlight, water and carbon dioxide, with chlorophyll helping to capture light energy. Oxygen is released. The word equation is: carbon dioxide + water → glucose + oxygen."
+      },
+      {
+        keywords: ["mitosis", "cell division"],
+        reply:
+          "Mitosis is a type of cell division that produces two genetically identical daughter cells. It is important for growth, repair and replacement of cells."
+      },
+      {
+        keywords: ["gravity", "gravitation"],
+        reply:
+          "Gravity is the force of attraction between objects that have mass. Earth's gravity pulls objects towards its centre and gives them weight."
+      },
+      {
+        keywords: ["density"],
+        reply:
+          "Density describes how much mass is contained in a given volume. Formula: Density = Mass ÷ Volume. Common units include kg/m³ and g/cm³."
+      },
+      {
+        keywords: ["atoms", "atomic structure"],
+        reply:
+          "An atom is a basic unit of an element. It contains protons and neutrons in a central nucleus, with electrons occupying regions around the nucleus."
+      },
+      {
+        keywords: ["fraction", "fractions"],
+        reply:
+          "A fraction represents part of a whole. Its numerator is the top number and its denominator is the bottom number. To add fractions, first make their denominators the same."
+      },
+      {
+        keywords: ["algebra"],
+        reply:
+          "Algebra uses letters to represent numbers. For example, in 3x + 2 = 11, subtract 2 from both sides to get 3x = 9, then divide by 3. Therefore x = 3."
+      },
+      {
+        keywords: ["safety", "laboratory safety"],
+        reply:
+          "Laboratory safety means following rules that prevent accidents. Follow your teacher's instructions, wear appropriate protective equipment, never taste chemicals and report spills or accidents immediately."
+      },
+      {
+        keywords: ["computer", "ict", "information technology"],
+        reply:
+          "ICT means Information and Communication Technology. It involves using digital devices and systems to create, process, store and communicate information."
+      },
+      {
+        keywords: ["encryption"],
+        reply:
+          "Encryption changes readable information (plaintext) into coded information (ciphertext) using a method called a cipher and, in modern systems, a key. It helps protect information from unauthorised access."
       }
+    ];
+
+    const match = lessons.find(lesson =>
+      lesson.keywords.some(keyword => question.includes(keyword))
     );
 
-    const data = await response.json();
+    let reply;
 
-    if (!response.ok) {
-      console.error(
-        "Cerebras API error:",
-        response.status,
-        data
-      );
-
-      return respond(502, {
-        error: "Cerebras API request failed",
-        details: data.error?.message || "Check your Cerebras API configuration."
-      });
+    if (/^(hi|hello|hey|good morning|good afternoon|good evening)\b/.test(question)) {
+      reply = "Hello! I'm Kunda's AI Study Companion. I can help you learn school subjects, understand concepts and practise questions. What are you studying today?";
+    } else if (question.includes("help")) {
+      reply = "I can help with school learning in Mathematics, English, Biology, Chemistry, Physics, ICT and Civic Education. Ask me a specific school question to get started.";
+    } else if (match) {
+      reply = match.reply;
+    } else {
+      reply = "I don't have a prepared lesson for that question yet. I'm currently a basic offline-style study engine, not a full AI model. Try asking about Mathematics, Biology, Chemistry, Physics, ICT or another school topic. More lessons can be added as we build the curriculum.";
     }
 
-    const reply = data.choices?.[0]?.message?.content;
-
-    if (!reply) {
-      return respond(502, {
-        error: "The AI returned an empty response."
-      });
-    }
-
-    return respond(200, {
-      reply
-    });
+    return respond(200, { reply });
 
   } catch (error) {
-    console.error("Chat function error:", error);
+    console.error("Study engine error:", error);
 
     return respond(500, {
-      error: "Server error",
-      details: error.message
+      error: "Something went wrong while processing your question."
     });
   }
 };
+
