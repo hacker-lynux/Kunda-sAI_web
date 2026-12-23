@@ -2,156 +2,107 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fff2f7">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Kunda's AI - Your personal study companion.">
   <title>Kunda's AI</title>
-  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-  <div class="app-shell">
+  <div class="app">
+
     <aside class="sidebar" id="sidebar">
-      <div class="brand">
-        <div class="brand-mark">✿</div>
-        <div><strong>Kunda's AI</strong><small>Your personal assistant</small></div>
-      </div>
+      <h2>Kunda's AI</h2>
+      <p>Study Companion</p>
 
-      <button class="primary-btn full" id="newChatBtn">＋ New chat</button>
-
-      <div class="nav-label">YOUR SPACE</div>
-      <button class="nav-btn active" data-panel="chat">▤ <span>Chat</span></button>
-      <button class="nav-btn" data-panel="notes">▧ <span>My notes</span></button>
-      <button class="nav-btn" data-panel="memory">✧ <span>My memories</span></button>
-      <button class="nav-btn" data-panel="tools">◷ <span>Timer & stopwatch</span></button>
-
-      <div class="sidebar-bottom">
-        <button class="nav-btn" data-panel="settings">⚙ <span>Settings</span></button>
-        <p class="privacy-note">Your chats, notes and memories stay in this browser.</p>
-      </div>
+      <button class="nav-btn active" data-panel="chat">Chat</button>
+      <button class="nav-btn" data-panel="notes">My notes</button>
+      <button class="nav-btn" data-panel="memory">My memories</button>
+      <button class="nav-btn" data-panel="tools">Timer & stopwatch</button>
+      <button class="nav-btn" data-panel="settings">Settings</button>
     </aside>
 
     <main class="main">
       <header class="topbar">
-        <button class="icon-btn mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
-        <div class="topbar-title" id="topbarTitle">Chat with Kunda's AI</div>
-        <div class="online"><span></span> Ready to help</div>
+        <button id="menuBtn" aria-label="Open menu">☰</button>
+        <h2 id="topbarTitle">Chat with Kunda's AI</h2>
+        <button id="newChatBtn">New chat</button>
       </header>
 
       <section class="panel active" id="panel-chat">
-        <div class="chat-area" id="chatArea">
-          <div class="welcome" id="welcome">
-            <div class="welcome-flower">✿</div>
-            <p class="eyebrow">A LITTLE SPACE, JUST FOR YOU</p>
-            <h1>Hello, Kunda! <span>♡</span></h1>
-            <p class="welcome-copy">I'm here whenever you need a hand, an idea, or someone to think things through with.</p>
-
-            <div class="suggestions">
-              <button class="suggestion" data-prompt="Help me plan my day">☀️ <span>Help me plan my day</span></button>
-              <button class="suggestion" data-prompt="Teach me something interesting">🌱 <span>Teach me something interesting</span></button>
-              <button class="suggestion" data-prompt="Give me ideas for a creative project">💡 <span>Creative project ideas</span></button>
-            </div>
-          </div>
-          <div class="messages" id="messages"></div>
+        <div id="welcome">
+          <h2>Welcome to Kunda's AI!</h2>
+          <p>Your personal study companion.</p>
         </div>
 
-        <div class="composer-wrap">
-          <div class="composer">
-            <textarea id="messageInput" rows="1" placeholder="Write a message to Kunda's AI..." aria-label="Message"></textarea>
-            <button class="icon-btn voice-btn" id="voiceBtn" title="Speak a message" aria-label="Voice input">🎙</button>
-            <button class="send-btn" id="sendBtn" aria-label="Send message">➤</button>
-          </div>
-          <div class="composer-hint">Kunda's AI can make mistakes. Check important information.</div>
+        <div id="messages" aria-live="polite"></div>
+
+        <div class="chat-input">
+          <input id="messageInput" placeholder="Ask a school question..." autocomplete="off">
+          <button id="sendBtn">Send</button>
         </div>
       </section>
 
-      <section class="panel page-panel" id="panel-notes">
-        <div class="page-heading">
-          <p class="eyebrow">YOUR SPACE</p>
-          <h1>My notes <span>✎</span></h1>
-          <p>Keep little thoughts and important reminders in one place.</p>
-        </div>
-        <textarea class="notes-area" id="notesArea" placeholder="Write anything you want to keep..."></textarea>
-        <div class="save-row">
-          <span id="notesStatus">Saved on this device</span>
-          <button class="primary-btn" id="saveNotesBtn">Save notes</button>
-        </div>
+      <section class="panel" id="panel-notes">
+        <h2>My notes</h2>
+        <textarea id="noteInput" placeholder="Write your notes..."></textarea>
+        <button id="saveNoteBtn">Save note</button>
+        <div id="notesList"></div>
       </section>
 
-      <section class="panel page-panel" id="panel-memory">
-        <div class="page-heading">
-          <p class="eyebrow">WHAT SHOULD I REMEMBER?</p>
-          <h1>My memories <span>✧</span></h1>
-          <p>Save details you choose for future chats on this browser.</p>
-        </div>
-        <div class="memory-entry">
-          <input id="memoryInput" maxlength="500" placeholder="Example: My favourite subject is Biology.">
-          <button class="primary-btn" id="saveMemoryBtn">Save memory</button>
-        </div>
-        <div class="memory-list" id="memoryList"></div>
-        <p class="small-note">Only save information you're comfortable keeping in this browser. Avoid passwords and private secrets.</p>
+      <section class="panel" id="panel-memory">
+        <h2>My memories</h2>
+        <textarea id="memoryInput" placeholder="Save something important..."></textarea>
+        <button id="saveMemoryBtn">Save memory</button>
+        <div id="memoryList"></div>
       </section>
 
-      <section class="panel page-panel" id="panel-tools">
-        <div class="page-heading">
-          <p class="eyebrow">TAKE YOUR TIME</p>
-          <h1>Timer & stopwatch <span>◷</span></h1>
-          <p>Simple tools to help you keep track of time.</p>
-        </div>
+      <section class="panel" id="panel-tools">
+        <h2>Timer</h2>
+        <input type="number" id="timerMinutes" min="1" placeholder="Minutes">
+        <h3 id="timerDisplay">00:00</h3>
+        <button id="startTimerBtn">Start</button>
+        <button id="pauseTimerBtn">Pause</button>
+        <button id="resetTimerBtn">Reset</button>
 
-        <div class="tool-grid">
-          <div class="tool-card">
-            <div class="tool-icon">⏳</div>
-            <h2>One-minute timer</h2>
-            <div class="tool-time" id="timerDisplay">01:00</div>
-            <p id="timerStatus">Ready when you are.</p>
-            <button class="primary-btn" id="timerBtn">Start timer</button>
-          </div>
+        <hr>
 
-          <div class="tool-card">
-            <div class="tool-icon">⏱</div>
-            <h2>Stopwatch</h2>
-            <div class="tool-time" id="stopwatchDisplay">00:00</div>
-            <p id="stopwatchStatus">Not running</p>
-            <button class="primary-btn" id="stopwatchBtn">Start stopwatch</button>
-            <button class="text-btn" id="resetStopwatchBtn">Reset</button>
-          </div>
-        </div>
+        <h2>Stopwatch</h2>
+        <h3 id="stopwatchDisplay">00:00:00</h3>
+        <button id="startStopwatchBtn">Start</button>
+        <button id="pauseStopwatchBtn">Pause</button>
+        <button id="resetStopwatchBtn">Reset</button>
       </section>
 
-      <section class="panel page-panel" id="panel-settings">
-        <div class="page-heading">
-          <p class="eyebrow">MAKE IT YOURS</p>
-          <h1>Settings <span>⚙</span></h1>
-          <p>Choose how Kunda's AI responds.</p>
-        </div>
-
-        <div class="settings-card">
-          <label for="modelInput">Groq model name</label>
-          <input id="modelInput" value="openai/gpt-oss-20b">
-          <p class="small-note">The active model is configured by the website owner.</p>
-          <button class="primary-btn" id="saveSettingsBtn">Save settings</button>
-        </div>
-
-        <div class="settings-card">
-          <h2>Voice replies</h2>
-          <label class="toggle-line">
-            <input type="checkbox" id="speakToggle" checked>
-            Read AI replies aloud
-          </label>
-          <p class="small-note">Voice features depend on browser and device support.</p>
-        </div>
-
-        <div class="settings-card danger-card">
-          <h2>Clear this browser's data</h2>
-          <p class="small-note">This removes saved chats, notes and memories from this browser only.</p>
-          <button class="danger-btn" id="clearDataBtn">Clear my data</button>
-        </div>
+      <section class="panel" id="panel-settings">
+        <h2>Settings</h2>
+        <label>
+          <input type="checkbox" id="voiceToggle">
+          Enable voice replies
+        </label>
+        <p>Kunda's AI Study Companion</p>
+        <button id="clearDataBtn">Clear browser data</button>
       </section>
+
+      <div id="toast" role="status"></div>
     </main>
   </div>
 
-  <div class="toast" id="toast" role="status"></div>
-  <script src="/app.js" defer></script>
+  <script src="study-engine.js"></script>
+  <script src="app.js"></script>
+
+  <script>
+    const menuBtn = document.getElementById("menuBtn");
+    const sidebar = document.getElementById("sidebar");
+
+    menuBtn.addEventListener("click", () => {
+      sidebar.classList.toggle("open");
+    });
+
+    document.getElementById("voiceToggle").checked =
+      localStorage.getItem("kunda_voice") === "true";
+  </script>
 </body>
 </html>
-
