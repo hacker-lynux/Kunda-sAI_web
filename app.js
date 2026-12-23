@@ -119,8 +119,9 @@ document.addEventListener("DOMContentLoaded", () => {
     return null;
   }
 
+
   // Chat
-  function sendMessage() {
+  async function sendMessage() {
     const question = input.value.trim();
 
     if (!question || sending) return;
@@ -143,7 +144,13 @@ document.addEventListener("DOMContentLoaded", () => {
     displayMessage(question, "user");
 
     try {
-      const reply = engine.answer(question);
+      const result = await engine.answer(question);
+
+      const reply = typeof result === "string"
+        ? result
+        : result == null
+          ? "I couldn't generate an answer. Please try again."
+          : JSON.stringify(result);
 
       history.push({ role: "assistant", content: reply });
       saveHistory();
@@ -154,7 +161,11 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     } catch (error) {
       console.error("Study engine error:", error);
-      displayMessage("I encountered an error answering that question.", "bot");
+      displayMessage(
+        "I encountered an error answering that question. Please try again.",
+        "bot"
+      );
+      showToast("Something went wrong.");
     } finally {
       sending = false;
       sendBtn.disabled = false;
@@ -162,7 +173,20 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  sendBtn.addEventListener("click", sendMessage);
+  // Prevent accidental page reload when the chat is inside a form.
+  const chatForm = sendBtn.closest("form");
+
+  if (chatForm) {
+    chatForm.addEventListener("submit", event => {
+      event.preventDefault();
+      sendMessage();
+    });
+  } else {
+    sendBtn.addEventListener("click", event => {
+      event.preventDefault();
+      sendMessage();
+    });
+  }
 
   input.addEventListener("keydown", event => {
     if (event.key === "Enter" && !event.shiftKey) {
@@ -170,7 +194,7 @@ document.addEventListener("DOMContentLoaded", () => {
       sendMessage();
     }
   });
-
+  
   // Voice
   function speak(text) {
     if (!("speechSynthesis" in window)) {
