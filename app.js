@@ -22,7 +22,12 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   const write = (key, value) => {
-    localStorage.setItem(key, JSON.stringify(value));
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch (error) {
+      console.error("Storage error:", error);
+      showToast("Could not save data.");
+    }
   };
 
   let history = read("kunda_history", []);
@@ -37,10 +42,6 @@ document.addEventListener("DOMContentLoaded", () => {
     setTimeout(() => toast.classList.remove("show"), 2500);
   }
 
-  function saveHistory() {
-    write("kunda_history", history);
-  }
-
   function displayMessage(text, sender) {
     const div = document.createElement("div");
     div.className = `message ${sender}`;
@@ -49,16 +50,18 @@ document.addEventListener("DOMContentLoaded", () => {
     messages.scrollTop = messages.scrollHeight;
   }
 
+  function saveHistory() {
+    write("kunda_history", history);
+  }
+
   function refreshChat() {
     messages.innerHTML = "";
-
     history.forEach(item => {
       displayMessage(
         item.content,
         item.role === "user" ? "user" : "bot"
       );
     });
-
     if (welcome) welcome.hidden = history.length > 0;
   }
 
@@ -77,26 +80,24 @@ document.addEventListener("DOMContentLoaded", () => {
     button.addEventListener("click", () => {
       const panel = button.dataset.panel;
 
-      document.querySelectorAll(".panel").forEach(item => {
-        item.classList.remove("active");
-      });
+      document.querySelectorAll(".panel").forEach(item =>
+        item.classList.remove("active")
+      );
 
       $(`panel-${panel}`)?.classList.add("active");
 
-      document.querySelectorAll(".nav-btn").forEach(item => {
-        item.classList.toggle("active", item === button);
-      });
+      document.querySelectorAll(".nav-btn").forEach(item =>
+        item.classList.toggle("active", item === button)
+      );
 
       if ($("topbarTitle")) {
-        $("topbarTitle").textContent =
-          titles[panel] || "Kunda's AI";
+        $("topbarTitle").textContent = titles[panel] || "Kunda's AI";
       }
 
       $("sidebar")?.classList.remove("open");
     });
   });
 
-  // New chat
   $("newChatBtn")?.addEventListener("click", () => {
     history = [];
     saveHistory();
@@ -105,11 +106,31 @@ document.addEventListener("DOMContentLoaded", () => {
     showToast("New chat started!");
   });
 
-  // Local educational chat
-  function sendMessage() {
-    const text = input.value.trim();
+  // Study engine check
+  function getStudyEngine() {
+    if (
+      window.KundaStudy &&
+      typeof window.KundaStudy.answer === "function"
+    ) {
+      return window.KundaStudy;
+    }
 
-    if (!text || sending) return;
+    console.error("Kunda's AI: Study engine unavailable.");
+    return null;
+  }
+
+  // Chat
+  function sendMessage() {
+    const question = input.value.trim();
+
+    if (!question || sending) return;
+
+    const engine = getStudyEngine();
+
+    if (!engine) {
+      showToast("Study engine unavailable. Check the page files.");
+      return;
+    }
 
     sending = true;
     sendBtn.disabled = true;
@@ -117,20 +138,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (welcome) welcome.hidden = true;
 
-    history.push({ role: "user", content: text });
+    history.push({ role: "user", content: question });
     saveHistory();
-    displayMessage(text, "user");
+    displayMessage(question, "user");
 
     try {
-      const reply = window.KundaStudy
-        ? window.KundaStudy.answer(text)
-        : "The study engine hasn't loaded. Please refresh the page.";
+      const reply = engine.answer(question);
 
-      history.push({
-        role: "assistant",
-        content: reply
-      });
-
+      history.push({ role: "assistant", content: reply });
       saveHistory();
       displayMessage(reply, "bot");
 
@@ -138,11 +153,8 @@ document.addEventListener("DOMContentLoaded", () => {
         speak(reply);
       }
     } catch (error) {
-      console.error(error);
-      displayMessage(
-        "Something went wrong. Please try again.",
-        "bot"
-      );
+      console.error("Study engine error:", error);
+      displayMessage("I encountered an error answering that question.", "bot");
     } finally {
       sending = false;
       sendBtn.disabled = false;
@@ -159,7 +171,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // Voice replies
+  // Voice
   function speak(text) {
     if (!("speechSynthesis" in window)) {
       showToast("Voice replies aren't supported here.");
@@ -174,10 +186,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   $("voiceToggle")?.addEventListener("change", event => {
-    localStorage.setItem(
-      "kunda_voice",
-      String(event.target.checked)
-    );
+    localStorage.setItem("kunda_voice", String(event.target.checked));
     showToast("Voice preference saved.");
   });
 
@@ -211,7 +220,6 @@ document.addEventListener("DOMContentLoaded", () => {
   $("saveNoteBtn")?.addEventListener("click", () => {
     const field = $("noteInput");
     const value = field?.value.trim();
-
     if (!value) return;
 
     notes.push(value);
@@ -253,7 +261,6 @@ document.addEventListener("DOMContentLoaded", () => {
   $("saveMemoryBtn")?.addEventListener("click", () => {
     const field = $("memoryInput");
     const value = field?.value.trim();
-
     if (!value) return;
 
     memories.push(value);
@@ -273,9 +280,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const minutes = Math.floor(timerRemaining / 60);
     const seconds = timerRemaining % 60;
 
-    const display = $("timerDisplay");
-    if (display) {
-      display.textContent =
+    if ($("timerDisplay")) {
+      $("timerDisplay").textContent =
         `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
     }
   }
@@ -283,9 +289,8 @@ document.addEventListener("DOMContentLoaded", () => {
   $("startTimerBtn")?.addEventListener("click", () => {
     if (timerInterval) return;
 
-    const minutes = Number($("timerMinutes")?.value || 0);
     if (timerRemaining <= 0) {
-      timerRemaining = Math.max(0, minutes * 60);
+      timerRemaining = Math.max(0, Number($("timerMinutes")?.value || 0) * 60);
     }
 
     if (timerRemaining <= 0) {
@@ -328,9 +333,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const minutes = Math.floor((stopwatchSeconds % 3600) / 60);
     const seconds = stopwatchSeconds % 60;
 
-    const display = $("stopwatchDisplay");
-    if (display) {
-      display.textContent =
+    if ($("stopwatchDisplay")) {
+      $("stopwatchDisplay").textContent =
         `${String(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
     }
   }
@@ -375,7 +379,6 @@ document.addEventListener("DOMContentLoaded", () => {
     refreshChat();
     renderNotes();
     renderMemories();
-
     showToast("Browser data cleared.");
   });
 });
