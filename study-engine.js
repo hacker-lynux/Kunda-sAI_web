@@ -1,186 +1,162 @@
-/* KUNDA'S AI
-   ZAMBIAN FORM 2 MATHEMATICS STUDY ENGINE
-   Offline educational knowledge base
-*/
 
-window.KundaStudy = (() => {
+(function () {
+  "use strict";
 
-  const lessons = [
+  /*
+   * KUNDA'S AI — OFFLINE STUDY ENGINE
+   * No APIs, API keys, external AI services or paid services.
+   * All answers are generated from built-in educational knowledge.
+   */
+
+  const SUBJECTS = [
+    "Mathematics",
+    "Biology",
+    "Chemistry",
+    "Physics",
+    "ICT",
+    "Civic Education",
+    "English Language"
+  ];
+
+  const LESSONS = [
+
+    // =====================================================
+    // MATHEMATICS
+    // =====================================================
 
     {
-      title: "Index Notation",
-      keywords: ["indices", "index notation", "laws of indices",
-        "negative indices", "fractional indices", "zero index",
-        "powers", "exponents", "exponential notation"],
-      answer: `FORM 2 MATHEMATICS: INDEX NOTATION
+      subject: "Mathematics",
+      title: "Number systems",
+      keywords: ["number system", "natural numbers", "whole numbers", "integers", "rational numbers", "irrational numbers", "real numbers"],
+      answer: `A number system is a way of classifying and representing numbers.
 
-An index (or exponent) tells us how many times a number is multiplied by itself.
+Natural numbers: 1, 2, 3, 4, ...
+Whole numbers: 0, 1, 2, 3, ...
+Integers: ..., -3, -2, -1, 0, 1, 2, ...
+Rational numbers: numbers that can be written as a fraction of two integers, such as 1/2 and 0.75.
+Irrational numbers: numbers that cannot be expressed as exact fractions, such as √2 and π.
+Real numbers: all rational and irrational numbers.
 
-Example:
-2³ = 2 × 2 × 2 = 8
-
-IMPORTANT LAWS OF INDICES
-
-1. Multiplication:
-aᵐ × aⁿ = aᵐ⁺ⁿ
-
-Example:
-2³ × 2² = 2⁵ = 32
-
-2. Division:
-aᵐ ÷ aⁿ = aᵐ⁻ⁿ
-
-Example:
-5⁴ ÷ 5² = 5² = 25
-
-3. Power of a power:
-(aᵐ)ⁿ = aᵐⁿ
-
-Example:
-(2²)³ = 2⁶ = 64
-
-4. Zero index:
-a⁰ = 1, where a ≠ 0.
-
-Example:
-7⁰ = 1
-
-5. Negative index:
-a⁻ⁿ = 1/aⁿ
-
-Example:
-2⁻³ = 1/8
-
-6. Fractional index:
-a¹/ⁿ = ⁿ√a
-
-Example:
-16¹/² = √16 = 4
-
-WORKED EXAMPLE
-
-Simplify 3² × 3³.
-
-Step 1: Same base, so add the powers.
-3²⁺³
-
-Step 2:
-3⁵ = 243
-
-Answer: 243
-
-PRACTICE
-
-Simplify 2⁴ × 2³.
-
-Answer: 2⁷ = 128.
-
-Remember: When multiplying powers with the same base, add the indices.` 
+Example: -5 is an integer, 3/4 is rational, and √3 is irrational.`,
+      example: "Classify 7, -4, 0.5 and √5."
     },
 
     {
-      title: "Number Bases",
-      keywords: ["number bases", "base two", "base five",
-        "base eight", "binary", "octal", "convert bases",
-        "binary numbers", "denary"],
-      answer: `FORM 2 MATHEMATICS: NUMBER BASES
+      subject: "Mathematics",
+      title: "Fractions",
+      keywords: ["fraction", "numerator", "denominator", "equivalent fractions", "simplify fractions", "adding fractions", "subtracting fractions"],
+      answer: `A fraction represents part of a whole.
 
-A number base tells us how many different digits are used in a number system.
+The numerator is the top number. The denominator is the bottom number.
 
-COMMON NUMBER SYSTEMS
+To add or subtract fractions, first find a common denominator.
 
-Base 2: Binary
-Digits: 0 and 1
+Example:
+1/4 + 2/4 = 3/4.
 
-Base 5:
-Digits: 0, 1, 2, 3, 4
+For different denominators:
+1/2 + 1/3
+= 3/6 + 2/6
+= 5/6.
 
-Base 8: Octal
-Digits: 0 to 7
-
-Base 10: Denary
-Digits: 0 to 9
-
-PLACE VALUES
-
-In base 2, place values from right to left are:
-1, 2, 4, 8, 16, 32...
-
-In base 8:
-1, 8, 64, 512...
-
-CONVERTING BINARY TO DENARY
-
-Example: Convert 1011₂ to base 10.
-
-Step 1: Write the place values.
-
-8   4   2   1
-
-Step 2: Multiply each digit by its place value.
-
-1×8 + 0×4 + 1×2 + 1×1
-
-Step 3: Add.
-
-8 + 0 + 2 + 1 = 11
-
-Answer: 1011₂ = 11₁₀
-
-CONVERTING DENARY TO BINARY
-
-Example: Convert 13 to binary.
-
-13 = 8 + 4 + 1
-
-Therefore:
-13₁₀ = 1101₂
-
-ADDING IN BINARY
-
-Remember:
-0 + 0 = 0
-0 + 1 = 1
-1 + 0 = 1
-1 + 1 = 10
-
-PRACTICE
-
-Convert 1010₂ to denary.
-
-Answer:
-8 + 0 + 2 + 0 = 10.` 
+To multiply fractions, multiply the numerators and denominators.
+To divide fractions, multiply by the reciprocal of the second fraction.`,
+      example: "Calculate 2/3 + 1/4. Answer: 8/12 + 3/12 = 11/12."
     },
 
     {
-      title: "Equations and Inequalities",
-      keywords: ["equations", "inequalities", "linear equations",
-        "solve for x", "simultaneous equations", "elimination",
-        "substitution method", "changing the subject",
-        "number line inequality"],
-      answer: `FORM 2 MATHEMATICS: EQUATIONS AND INEQUALITIES
+      subject: "Mathematics",
+      title: "Decimals and percentages",
+      keywords: ["decimal", "percentage", "percent", "convert decimal", "convert fraction", "percentage increase", "percentage decrease"],
+      answer: `A decimal is a number written using a decimal point.
 
-An equation is a mathematical statement showing that two expressions are equal.
+A percentage means a number out of 100.
+
+To convert a percentage to a decimal, divide by 100.
+Example: 35% = 0.35.
+
+To convert a decimal to a percentage, multiply by 100.
+Example: 0.72 = 72%.
+
+To find a percentage of an amount:
+Percentage / 100 × amount.
 
 Example:
-3x + 2 = 11
+20% of 150 = 20/100 × 150 = 30.`,
+      example: "Find 15% of 200. Answer: 0.15 × 200 = 30."
+    },
 
-SOLVING LINEAR EQUATIONS
+    {
+      subject: "Mathematics",
+      title: "Ratio and proportion",
+      keywords: ["ratio", "proportion", "sharing in a ratio", "direct proportion", "equivalent ratio"],
+      answer: `A ratio compares quantities.
 
-Step 1:
-3x + 2 = 11
+Example:
+The ratio 2:3 means that for every 2 parts of one quantity, there are 3 parts of another.
 
-Step 2: Subtract 2 from both sides.
-3x = 9
+To simplify a ratio, divide all its terms by their highest common factor.
 
-Step 3: Divide both sides by 3.
-x = 3
+Example:
+12:18 = 2:3.
 
-Answer: x = 3.
+A proportion states that two ratios are equal.
 
-INEQUALITIES
+Direct proportion means that when one quantity increases, the other increases at the same rate, provided the relationship remains constant.`,
+      example: "Share K150 in the ratio 2:3. Total parts = 5. First share = K60; second share = K90."
+    },
 
-Inequalities compare values.
+    {
+      subject: "Mathematics",
+      title: "Algebra",
+      keywords: ["algebra", "variable", "constant", "coefficient", "expression", "like terms", "simplify algebra", "expand brackets"],
+      answer: `Algebra uses letters and symbols to represent numbers.
+
+A variable is a letter representing an unknown or changing number.
+A coefficient is the number multiplying a variable.
+A constant is a number without a variable.
+
+Example:
+In 5x + 3:
+5 is the coefficient, x is the variable, and 3 is the constant.
+
+Like terms have the same variable raised to the same power.
+
+Example:
+3x + 5x = 8x.
+
+Expanding brackets:
+3(x + 2) = 3x + 6.`,
+      example: "Simplify 4x + 3x - 2. Answer: 7x - 2."
+    },
+
+    {
+      subject: "Mathematics",
+      title: "Linear equations",
+      keywords: ["equation", "linear equation", "solve for x", "solve equations", "unknown", "make x the subject"],
+      answer: `An equation is a mathematical statement showing that two expressions are equal.
+
+To solve an equation, perform the same operation on both sides.
+
+Example:
+2x + 4 = 12
+Subtract 4 from both sides:
+2x = 8
+Divide by 2:
+x = 4.
+
+Check:
+2(4) + 4 = 12.
+
+A linear equation has a variable whose highest power is 1.`,
+      example: "Solve 3x - 6 = 9. Add 6: 3x = 15. Divide by 3: x = 5."
+    },
+
+    {
+      subject: "Mathematics",
+      title: "Inequalities",
+      keywords: ["inequality", "inequalities", "greater than", "less than", "inequality symbols"],
+      answer: `An inequality compares quantities that are not necessarily equal.
 
 Symbols:
 < means less than.
@@ -189,592 +165,463 @@ Symbols:
 ≥ means greater than or equal to.
 
 Example:
-x + 4 > 9
+x + 3 > 7
+Subtract 3:
+x > 4.
 
-Subtract 4:
-x > 5
-
-IMPORTANT:
-When multiplying or dividing an inequality by a negative number, reverse the inequality sign.
-
-SIMULTANEOUS EQUATIONS
-
-Example:
-x + y = 10
-x - y = 2
-
-Add the equations:
-2x = 12
-
-x = 6
-
-Substitute into x + y = 10:
-6 + y = 10
-
-y = 4
-
-Answer:
-x = 6, y = 4.
-
-CHANGING THE SUBJECT
-
-Example:
-v = u + at
-
-To make a the subject:
-
-Subtract u:
-v - u = at
-
-Divide by t:
-a = (v - u)/t
-
-PRACTICE
-
-Solve:
-2x + 5 = 17
-
-Answer:
-2x = 12
-x = 6.` 
+Important: When multiplying or dividing both sides by a negative number, reverse the inequality sign.`,
+      example: "Solve x - 5 ≤ 2. Answer: x ≤ 7."
     },
 
     {
-      title: "Algebra",
-      keywords: ["algebra", "factorisation", "factorization",
-        "factor theorem", "remainder theorem", "algebraic fractions",
-        "cubic expressions", "polynomial division",
-        "synthetic division", "quadratic expression"],
-      answer: `FORM 2 MATHEMATICS: ALGEBRA
-
-Algebra uses letters and symbols to represent numbers.
-
-BASIC TERMS
-
-Variable: A letter representing an unknown value.
-Coefficient: The number multiplying a variable.
-Constant: A number without a variable.
-Expression: A mathematical combination of numbers and variables.
+      subject: "Mathematics",
+      title: "Indices",
+      keywords: ["indices", "index notation", "powers", "exponents", "laws of indices", "negative indices", "zero index"],
+      answer: `An index or exponent tells us how many times a number is multiplied by itself.
 
 Example:
-5x + 3
+2³ = 2 × 2 × 2 = 8.
 
-5 is the coefficient.
-x is the variable.
-3 is the constant.
-
-FACTORISATION
-
-Factorisation means expressing an expression as a product of factors.
-
-Example:
-6x + 12
-
-Both terms share a factor of 6.
-
-6x + 12 = 6(x + 2)
-
-DIFFERENCE OF TWO SQUARES
-
-a² - b² = (a - b)(a + b)
+Laws of indices:
+aᵐ × aⁿ = aᵐ⁺ⁿ
+aᵐ ÷ aⁿ = aᵐ⁻ⁿ
+(aᵐ)ⁿ = aᵐⁿ
+a⁰ = 1, when a is not zero.
+a⁻ⁿ = 1/aⁿ.
 
 Example:
-x² - 25 = (x - 5)(x + 5)
-
-FACTORISING BY GROUPING
-
-Example:
-ax + ay + bx + by
-
-Group terms:
-a(x + y) + b(x + y)
-
-Factorise:
-(a + b)(x + y)
-
-ALGEBRAIC FRACTIONS
-
-Example:
-2/x + 3/x = 5/x
-
-The denominators are already the same, so add the numerators.
-
-REMAINDER THEOREM
-
-When a polynomial f(x) is divided by (x - a), the remainder is f(a).
-
-Example:
-f(x) = x² + 3x + 2
-
-Find the remainder when divided by (x - 1).
-
-f(1) = 1² + 3(1) + 2
-= 1 + 3 + 2
-= 6
-
-Remainder = 6.
-
-FACTOR THEOREM
-
-If f(a) = 0, then (x - a) is a factor of f(x).
-
-PRACTICE
-
-Factorise:
-x² - 16
-
-Answer:
-(x - 4)(x + 4).`
+2³ × 2² = 2⁵ = 32.`,
+      example: "Simplify 3² × 3³. Answer: 3⁵ = 243."
     },
 
     {
+      subject: "Mathematics",
+      title: "Number bases",
+      keywords: ["number bases", "binary", "base two", "base five", "base eight", "base ten", "base conversion"],
+      answer: `A number base tells us how many digits are used in a number system.
+
+Base 10 uses digits 0–9.
+Base 2 uses digits 0 and 1 and is called binary.
+Base 8 uses digits 0–7.
+
+In binary, each position represents a power of 2.
+
+Example:
+101₂ = 1×4 + 0×2 + 1×1 = 5₁₀.
+
+The small number indicates the base.`,
+      example: "Convert 110₂ to base ten: 1×4 + 1×2 + 0×1 = 6."
+    },
+
+    {
+      subject: "Mathematics",
       title: "Matrices",
-      keywords: ["matrices", "matrix", "matrix addition",
-        "matrix multiplication", "determinant", "inverse matrix",
-        "transpose", "identity matrix", "zero matrix"],
-      answer: `FORM 2 MATHEMATICS: MATRICES
+      keywords: ["matrix", "matrices", "rows", "columns", "matrix addition", "matrix subtraction", "matrix multiplication", "order of a matrix"],
+      answer: `A matrix is a rectangular arrangement of numbers in rows and columns.
 
-A matrix is a rectangular arrangement of numbers in rows and columns.
+The order of a matrix is written as rows × columns.
 
 Example:
+[1  2]
+[3  4]
+has order 2 × 2.
 
-A = [1  2]
-    [3  4]
+Matrices can be added or subtracted when they have the same order. Corresponding entries are operated on.
 
-This matrix has 2 rows and 2 columns.
-Its order is 2 × 2.
-
-TYPES OF MATRICES
-
-Row matrix: One row.
-Column matrix: One column.
-Square matrix: Equal numbers of rows and columns.
-Zero matrix: All entries are zero.
-Identity matrix: Ones on the main diagonal and zeros elsewhere.
-Diagonal matrix: Non-zero entries may only appear on the main diagonal.
-
-MATRIX ADDITION
-
-Add corresponding entries.
-
-Example:
-
-A = [1  2]    B = [3  4]
-    [3  4]        [5  6]
-
-A + B = [4   6]
-        [8  10]
-
-MATRIX SUBTRACTION
-
-Subtract corresponding entries.
-
-MATRIX SCALAR MULTIPLICATION
-
-Multiply every entry by the given number.
-
-Example:
-
-2 × [1  3] = [2  6]
-    [2  4]   [4  8]
-
-TRANSPOSE
-
-The transpose changes rows into columns.
-
-DETERMINANT OF A 2 × 2 MATRIX
-
-For:
-
-A = [a  b]
-    [c  d]
-
-det(A) = ad - bc
-
-Example:
-
-A = [1  2]
-    [3  4]
-
-det(A) = (1×4) - (2×3)
-= 4 - 6
-= -2
-
-INVERSE OF A 2 × 2 MATRIX
-
-A⁻¹ = 1/(ad - bc) [d  -b]
-                    [-c  a]
-
-The inverse exists only when the determinant is not zero.
-
-PRACTICE
-
-Find the determinant:
-
-[2  3]
-[1  4]
-
-Answer:
-(2×4) - (3×1) = 5.`
+Matrix multiplication follows special rules: the number of columns in the first matrix must equal the number of rows in the second.`,
+      example: "Add [1 2] and [3 4]. Answer: [4 6]."
     },
 
     {
+      subject: "Mathematics",
       title: "Variation",
-      keywords: ["variation", "direct variation",
-        "inverse variation", "joint variation",
-        "partial variation", "varies directly",
-        "varies inversely", "constant of variation"],
-      answer: `FORM 2 MATHEMATICS: VARIATION
+      keywords: ["variation", "direct variation", "inverse variation", "joint variation"],
+      answer: `Variation describes how one quantity changes in relation to another.
 
-Variation describes how one quantity changes in relation to another.
+Direct variation:
+y ∝ x
+Therefore y = kx.
 
-1. DIRECT VARIATION
+Inverse variation:
+y ∝ 1/x
+Therefore y = k/x.
 
-If y varies directly as x:
-
-y = kx
-
-k is the constant of variation.
+Here k is the constant of proportionality.
 
 Example:
-y = 12 when x = 3.
-
-Find k.
-
-12 = 3k
-k = 4
-
-Therefore:
-y = 4x
-
-2. INVERSE VARIATION
-
-If y varies inversely as x:
-
-y = k/x
-
-Example:
-y = 6 when x = 2.
-
-6 = k/2
-k = 12
-
-Therefore:
-y = 12/x
-
-3. JOINT VARIATION
-
-A quantity varies jointly as two or more quantities.
-
-Example:
-z varies jointly as x and y.
-
-z = kxy
-
-4. PARTIAL VARIATION
-
-A quantity may vary partly as another quantity and have a constant term.
-
-Example:
-y = mx + c
-
-PRACTICE
-
-If y varies directly as x and y = 20 when x = 5, find y when x = 8.
-
-Solution:
-
-y = kx
-
-20 = 5k
-k = 4
-
-y = 4 × 8
-
-Answer: y = 32.`
+If y = 12 when x = 3 in direct variation, k = 12/3 = 4.
+Therefore y = 4x.`,
+      example: "If y varies directly as x and y = 20 when x = 5, find y when x = 8. Answer: k = 4, so y = 32."
     },
 
     {
+      subject: "Mathematics",
+      title: "Geometry and angles",
+      keywords: ["geometry", "angle", "angles", "acute", "obtuse", "right angle", "straight angle", "reflex angle", "complementary", "supplementary"],
+      answer: `Geometry is the study of shapes, sizes, positions and properties of space.
+
+Acute angle: less than 90°.
+Right angle: exactly 90°.
+Obtuse angle: greater than 90° but less than 180°.
+Straight angle: 180°.
+Reflex angle: greater than 180° but less than 360°.
+
+Angles on a straight line add up to 180°.
+Angles around a point add up to 360°.
+Angles in a triangle add up to 180°.
+Vertically opposite angles are equal.`,
+      example: "Two angles on a straight line are 110° and x. Therefore x = 180° - 110° = 70°."
+    },
+
+    {
+      subject: "Mathematics",
+      title: "Polygons",
+      keywords: ["polygon", "polygons", "triangle", "quadrilateral", "pentagon", "hexagon", "octagon", "interior angles", "exterior angles"],
+      answer: `A polygon is a closed 2-dimensional shape made from straight line segments.
+
+Triangle: 3 sides.
+Quadrilateral: 4 sides.
+Pentagon: 5 sides.
+Hexagon: 6 sides.
+Octagon: 8 sides.
+
+Sum of interior angles:
+(n - 2) × 180°.
+
+For a regular polygon, each interior angle is:
+((n - 2) × 180°) / n.
+
+The sum of exterior angles of any convex polygon is 360°.`,
+      example: "A hexagon has interior angle sum (6 - 2) × 180° = 720°."
+    },
+
+    {
+      subject: "Mathematics",
       title: "Mensuration",
-      keywords: ["mensuration", "three dimensional shapes",
-        "3d shapes", "surface area", "volume of a cone",
-        "volume of cylinder", "volume of pyramid",
-        "triangular prism", "prism", "pyramid", "cylinder",
-        "cone", "nets of solids"],
-      answer: `FORM 2 MATHEMATICS: MENSURATION
+      keywords: ["mensuration", "area", "perimeter", "volume", "surface area", "rectangle", "square", "triangle", "circle", "cylinder"],
+      answer: `Mensuration deals with measuring lengths, areas, surface areas and volumes.
 
-Mensuration deals with measurements such as length, area, surface area and volume.
+Square:
+Area = side × side.
+Perimeter = 4 × side.
 
-THREE-DIMENSIONAL SHAPES
+Rectangle:
+Area = length × width.
+Perimeter = 2(length + width).
 
-Examples:
-- Cubes
-- Prisms
-- Cylinders
-- Cones
-- Pyramids
+Triangle:
+Area = 1/2 × base × height.
 
-IMPORTANT FORMULAS
+Circle:
+Area = πr².
+Circumference = 2πr.
 
-1. CUBOID
+Cuboid:
+Volume = length × width × height.
 
-Volume = length × width × height
+Cylinder:
+Volume = πr²h.
 
-2. CUBE
+Always use the correct units. Area uses square units and volume uses cubic units.`,
+      example: "A rectangle is 8 cm long and 5 cm wide. Area = 8 × 5 = 40 cm²."
+    },
 
-Volume = side³
+    {
+      subject: "Mathematics",
+      title: "Symmetry",
+      keywords: ["symmetry", "line symmetry", "rotational symmetry", "reflection", "order of symmetry"],
+      answer: `Symmetry occurs when a shape has matching parts.
 
-3. CYLINDER
+Line symmetry means a line divides a shape into two matching halves.
 
-Volume = πr²h
+Rotational symmetry means a shape looks the same after being turned through an angle smaller than 360°.
 
-Curved surface area = 2πrh
+The order of rotational symmetry is the number of times a shape matches itself during one complete turn.`,
+      example: "A square has 4 lines of symmetry and rotational symmetry of order 4."
+    },
 
-Total surface area = 2πr² + 2πrh
+    {
+      subject: "Mathematics",
+      title: "Probability",
+      keywords: ["probability", "chance", "likelihood", "outcomes", "events", "sample space"],
+      answer: `Probability measures how likely an event is to happen.
 
-4. CONE
+Probability = number of favourable outcomes / total number of equally likely outcomes.
 
-Volume = (1/3)πr²h
+Probability ranges from 0 to 1.
 
-Curved surface area = πrl
+0 means impossible.
+1 means certain.
+1/2 means an even chance.
 
-5. PYRAMID
+The probability of an event not happening is:
+1 - probability that it happens.`,
+      example: "A fair die has 6 faces. Probability of rolling a 4 = 1/6."
+    },
 
-Volume = (1/3) × base area × perpendicular height
+    {
+      subject: "Mathematics",
+      title: "Statistics",
+      keywords: ["statistics", "mean", "median", "mode", "range", "frequency", "data"],
+      answer: `Statistics is the collection, organisation, analysis and interpretation of data.
 
-6. TRIANGULAR PRISM
+Mean = sum of values / number of values.
 
-Volume = cross-sectional area × length
+Median = middle value after arranging data in order.
 
-Example:
+Mode = most frequently occurring value.
 
-A cylinder has radius 3 cm and height 5 cm.
+Range = highest value - lowest value.
 
-Find its volume.
+Example data: 2, 3, 3, 5, 7.
+Mean = 20/5 = 4.
+Median = 3.
+Mode = 3.
+Range = 7 - 2 = 5.`,
+      example: "Find the mean of 4, 6, 8 and 10. Answer: 28/4 = 7."
+    },
+
+    {
+      subject: "Mathematics",
+      title: "Simple interest",
+      keywords: ["simple interest", "interest", "principal", "rate", "time", "financial mathematics"],
+      answer: `Simple interest is calculated only on the original amount borrowed or invested.
 
 Formula:
-V = πr²h
+I = PRT / 100.
 
-Substitute:
-V = π × 3² × 5
+I = interest.
+P = principal.
+R = annual interest rate.
+T = time in years.
 
-V = 45π
+Total amount = Principal + Interest.
 
-Using π = 3.14:
-
-V = 141.3 cm³
-
-IMPORTANT:
-Area is measured in square units.
-Volume is measured in cubic units.
-
-PRACTICE
-
-Find the volume of a cylinder with radius 2 cm and height 7 cm.
-
-Answer:
-V = π × 2² × 7
-V = 28π
-Approximately 87.92 cm³.`
+Example:
+P = K1,000, R = 10%, T = 2 years.
+I = (1000 × 10 × 2)/100 = K200.
+Total = K1,200.`,
+      example: "Calculate simple interest on K500 at 8% for 3 years. Answer: K120."
     },
 
     {
-      title: "Symmetry",
-      keywords: ["symmetry", "line symmetry",
-        "rotational symmetry", "plane symmetry",
-        "order of rotational symmetry", "axis of symmetry",
-        "planes of symmetry"],
-      answer: `FORM 2 MATHEMATICS: SYMMETRY
+      subject: "Mathematics",
+      title: "Bearings",
+      keywords: ["bearing", "bearings", "compass", "direction", "north", "south", "east", "west", "three figure bearing"],
+      answer: `A bearing is a direction measured clockwise from north.
 
-Symmetry describes balance and matching parts in shapes.
-
-1. LINE SYMMETRY
-
-A shape has line symmetry when a line divides it into two matching halves.
-
-The line is called the line of symmetry.
+Bearings are written using three digits.
 
 Examples:
-- A square has 4 lines of symmetry.
-- An equilateral triangle has 3.
-- A rectangle has 2.
+North = 000° or 360°.
+East = 090°.
+South = 180°.
+West = 270°.
 
-2. ROTATIONAL SYMMETRY
+A bearing of 045° is halfway between north and east.
 
-A shape has rotational symmetry if it looks the same after being turned through an angle less than 360 degrees.
-
-The order of rotational symmetry is the number of times it matches itself during one complete turn.
-
-Example:
-A square has rotational symmetry of order 4.
-
-Its smallest angle of rotation is:
-
-360° ÷ 4 = 90°.
-
-3. SYMMETRY IN SOLIDS
-
-Three-dimensional objects can have planes of symmetry.
-
-A plane of symmetry divides a solid into two matching halves.
-
-Examples include cubes and spheres.
-
-PRACTICE
-
-What is the order of rotational symmetry of a square?
-
-Answer: 4.`
+Always measure clockwise from the north direction.`,
+      example: "A direction of 120° is measured clockwise from north."
     },
 
     {
-      title: "Probability",
-      keywords: ["probability", "independent events",
-        "mutually exclusive", "tree diagrams",
-        "sample space", "favourable outcomes",
-        "possible outcomes", "random events",
-        "certain event", "impossible event"],
-      answer: `FORM 2 MATHEMATICS: PROBABILITY
+      subject: "Mathematics",
+      title: "Coordinate geometry",
+      keywords: ["coordinate geometry", "coordinates", "x axis", "y axis", "origin", "gradient", "slope", "cartesian plane"],
+      answer: `Coordinate geometry uses numbers to describe positions on a plane.
 
-Probability measures how likely an event is to happen.
+A point is written as (x, y).
+The x-coordinate is horizontal.
+The y-coordinate is vertical.
 
-The probability of an event is between 0 and 1.
+The origin is (0, 0).
 
-0 = Impossible.
-1 = Certain.
+Gradient:
+m = (y₂ - y₁)/(x₂ - x₁).
 
-BASIC FORMULA
+A positive gradient rises from left to right.
+A negative gradient falls from left to right.
+A horizontal line has gradient zero.`,
+      example: "Find the gradient between (1,2) and (3,6): (6-2)/(3-1) = 2."
+    },
 
-P(Event) =
-Number of favourable outcomes
-÷
-Total number of equally likely outcomes
+    {
+      subject: "Mathematics",
+      title: "Scientific notation",
+      keywords: ["scientific notation", "standard form", "powers of ten", "large numbers", "small numbers"],
+      answer: `Scientific notation writes a number as a value between 1 and 10 multiplied by a power of 10.
 
-Example:
-
-A fair coin is tossed.
-
-Possible outcomes:
-Heads or Tails.
-
-Probability of heads:
-
-P(H) = 1/2
-
-PROBABILITY WITH A DIE
-
-A fair die has six possible outcomes:
-1, 2, 3, 4, 5, 6.
-
-Find the probability of rolling a 4.
-
-Favourable outcomes = 1
-Total outcomes = 6
-
-P(4) = 1/6
-
-COMPLEMENTARY EVENTS
-
-P(not A) = 1 - P(A)
-
-MUTUALLY EXCLUSIVE EVENTS
-
-These events cannot happen at the same time.
-
-P(A or B) = P(A) + P(B)
-
-INDEPENDENT EVENTS
-
-The occurrence of one event does not affect the probability of the other.
-
-P(A and B) = P(A) × P(B)
-
-TREE DIAGRAMS
-
-Tree diagrams show possible outcomes of multiple events.
+It has the form:
+a × 10ⁿ, where 1 ≤ a < 10.
 
 Example:
+450000 = 4.5 × 10⁵.
+0.0032 = 3.2 × 10⁻³.
 
-A coin is tossed twice.
+Positive powers represent large values.
+Negative powers represent small decimal values.`,
+      example: "Write 72000 in standard form: 7.2 × 10⁴."
+    },
 
-Possible outcomes:
-HH, HT, TH, TT.
+    {
+      subject: "Mathematics",
+      title: "Quadratic equations",
+      keywords: ["quadratic", "quadratic equation", "quadratics", "factorisation", "roots", "discriminant"],
+      answer: `A quadratic equation has the general form:
+ax² + bx + c = 0, where a is not zero.
 
-Probability of two heads:
+It can be solved by factorisation, completing the square or the quadratic formula.
 
-P(HH) = 1/4
+Quadratic formula:
+x = (-b ± √(b² - 4ac)) / 2a.
 
-PRACTICE
+The expression b² - 4ac is called the discriminant.
 
-A fair die is rolled.
+Example:
+x² - 5x + 6 = 0.
+Factorise:
+(x - 2)(x - 3) = 0.
+Therefore x = 2 or x = 3.`,
+      example: "Solve x² - 7x + 12 = 0. Answer: (x - 3)(x - 4) = 0, so x = 3 or 4."
+    },
 
-What is the probability of getting an even number?
+    // =====================================================
+    // BIOLOGY
+    // =====================================================
 
-Even outcomes: 2, 4, 6.
+    {
+      subject: "Biology",
+      title: "Introduction to biology",
+      keywords: ["biology", "life", "living organisms", "characteristics of living things", "mrs gren"],
+      answer: `Biology is the scientific study of living organisms.
 
-Favourable outcomes = 3.
-Total outcomes = 6.
+Living things carry out life processes commonly remembered as MRS GREN:
 
-Answer:
-3/6 = 1/2.`
-    }
+Movement — changing position.
+Respiration — releasing energy from food.
+Sensitivity — detecting and responding to changes.
+Growth — permanent increase in size or cell number.
+Reproduction — producing offspring.
+Excretion — removing metabolic waste.
+Nutrition — obtaining or making food.
 
-  ];
+Living organisms include plants, animals, fungi and microorganisms.`,
+      example: "A plant shows sensitivity when its shoot grows towards light."
+    },
 
-  function answer(question) {
-    const q = String(question || "")
-      .toLowerCase()
-      .replace(/[?!.,]/g, " ")
-      .trim();
+    {
+      subject: "Biology",
+      title: "Cells",
+      keywords: ["cell", "cells", "cell theory", "animal cell", "plant cell", "nucleus", "cytoplasm", "cell membrane", "organelles"],
+      answer: `A cell is the basic structural and functional unit of life.
 
-    if (!q) return "Please enter a Mathematics question.";
+Cell theory states:
+1. All living organisms are made of cells.
+2. The cell is the basic unit of life.
+3. New cells come from existing cells.
 
-    if (/^(hi|hello|hey)\b/.test(q)) {
-      return "Hello! I'm Kunda's AI Mathematics tutor. Which Form 2 topic would you like to study?";
-    }
+Important cell structures:
+Nucleus — contains genetic material and controls many cell activities.
+Cell membrane — controls movement of substances in and out.
+Cytoplasm — where many chemical reactions occur.
+Mitochondria — site of aerobic respiration.
+Ribosomes — make proteins.
 
-    if (q.includes("list topics") ||
-        q.includes("mathematics topics") ||
-        q.includes("what can you teach")) {
-      return "ZAMBIAN FORM 2 MATHEMATICS\n\n" +
-        lessons.map((lesson, i) =>
-          `${i + 1}. ${lesson.title}`
-        ).join("\n") +
-        "\n\nAsk me to explain any topic.";
-    }
+Plant cells also usually have a cellulose cell wall, chloroplasts and a large permanent vacuole.`,
+      example: "A root hair cell is adapted for absorbing water and mineral ions."
+    },
 
-    // Find the strongest keyword match.
-    let bestLesson = null;
-    let bestScore = 0;
+    {
+      subject: "Biology",
+      title: "Photosynthesis",
+      keywords: ["photosynthesis", "chlorophyll", "plants make food", "carbon dioxide", "glucose"],
+      answer: `Photosynthesis is the process by which green plants use light energy to make glucose from carbon dioxide and water.
 
-    for (const lesson of lessons) {
-      for (const keyword of lesson.keywords) {
-        if (q.includes(keyword)) {
-          const score = keyword.length;
+Word equation:
+Carbon dioxide + water → glucose + oxygen.
 
-          if (score > bestScore) {
-            bestScore = score;
-            bestLesson = lesson;
-          }
-        }
-      }
-    }
+Conditions include light and chlorophyll.
 
-    if (bestLesson) {
-      return bestLesson.answer;
-    }
+The balanced symbol equation is:
+6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂.
 
-    return "I haven't learned that Mathematics question yet.\n\n" +
-      "I currently cover:\n" +
-      lessons.map((lesson, i) =>
-        `${i + 1}. ${lesson.title}`
-      ).join("\n") +
-      "\n\nTry asking about one of these topics. More detailed lessons will be added as we develop Kunda's AI.";
-  }
+Light energy is converted into chemical energy stored in glucose.`,
+      example: "A plant kept in darkness for a long time cannot photosynthesise normally because it lacks light."
+    },
 
-  return {
-    answer,
-    lessons
-  };
+    {
+      subject: "Biology",
+      title: "Respiration",
+      keywords: ["respiration", "aerobic respiration", "anaerobic respiration", "energy", "glucose"],
+      answer: `Respiration is the process by which cells release usable energy from food molecules.
 
-})();
+Aerobic respiration uses oxygen:
+Glucose + oxygen → carbon dioxide + water + energy.
+
+Anaerobic respiration happens without oxygen.
+
+In human muscles, anaerobic respiration can produce lactic acid.
+In yeast, it can produce ethanol and carbon dioxide.
+
+Respiration is different from breathing: breathing is the movement of air into and out of the lungs.`,
+      example: "Muscle cells may use anaerobic respiration during intense exercise."
+    },
+
+    {
+      subject: "Biology",
+      title: "Nutrition and digestion",
+      keywords: ["nutrition", "digestion", "food groups", "carbohydrates", "proteins", "fats", "vitamins", "minerals", "balanced diet"],
+      answer: `Nutrition is the process of obtaining and using nutrients.
+
+Carbohydrates provide energy.
+Proteins are needed for growth and repair.
+Fats provide stored energy and insulation.
+Vitamins help regulate body processes.
+Minerals are needed for healthy body functions.
+Water is needed for many chemical reactions and transport.
+Fibre supports movement of food through the digestive tract.
+
+Digestion breaks large, insoluble food molecules into smaller, soluble molecules that can be absorbed.
+
+A balanced diet contains appropriate amounts of different nutrients.`,
+      example: "The small intestine is a major site of digestion and nutrient absorption."
+    },
+
+    {
+      subject: "Biology",
+      title: "Transport in plants",
+      keywords: ["transport in plants", "xylem", "phloem", "transpiration", "translocation", "roots"],
+      answer: `Plants transport water, mineral ions and manufactured food.
+
+Xylem transports water and mineral ions mainly from roots towards leaves.
+Phloem transports sugars and other organic substances around the plant.
+
+Transpiration is the loss of water vapour from plant surfaces, mainly through stomata in leaves.
+
+Translocation is the movement of organic substances through the phloem.`,
+      example: "A potometer can be used to investigate water uptake associated with transpiration."
+    },
+
+    {
+      subject: "Biology",
+      title: "Ecology",
+      keywords: ["ecology", "ecosystem", "habitat", "population", "community", "food chain", "food web", "producer", "consumer", "decomposer"],
+      answer: `Ecology is the study of relationships between organisms and their environment.
+
+A habitat is the place where an organism lives.
+A population is a group of organisms of the same species in an area.
+A community consists of populations of different species.
+An ecosystem includes organisms and their physical environment.
+
+A food chain shows feeding relationships.
+Producers make their own food.
+Consumers obtain food by eating other organisms.
+Decomposers break down dead organic material.
+
+Energy flows through ecosystems.`,
+      example: "Grass → grasshopper → frog → snake is an example of a food chain."
+    },
+
+    {
+      subject: "Biology",
+      title: "Cell d
